@@ -6,6 +6,6 @@ import RootLayout from "./ui/root-layout";
 const root = createRoot(document.body);
 root.render(
   <RootLayout>
-    <h2>demo</h2>
+    <h3>demo</h3>
   </RootLayout>,
 );
