@@ -5,7 +5,7 @@ import { ClipboardWatcherJs } from "@crosscopy/clipboard";
 import { createMainWindow } from "./windows/main-window";
 import { IS_MAC } from "./consts";
 import { initTray } from "./tray";
-import { initAppMenu } from "./app-menu";
+import { initAppMenu } from "./menu";
 import { windowIpcInit } from "./ipc/window-ipc";
 import { clipboardIpcInit } from "./ipc/clipboard-ipc";
 import { settingIpcInit } from "./ipc/setting-ipc";
