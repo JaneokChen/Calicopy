@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
-import Navbar from "./navbar";
-import { SystemAction } from "@/types/system";
+import type { ReactNode } from "react";
 
-function Layout({ children }: { children: React.ReactNode }) {
+import { SystemAction } from "@/types/system";
+import Navbar from "./navbar";
+
+function Layout({ children }: { children: ReactNode }) {
   const [platform, setPlatform] = useState<NodeJS.Platform>("darwin");
 
   useEffect(() => {
@@ -10,9 +12,7 @@ function Layout({ children }: { children: React.ReactNode }) {
   }, []);
 
   async function loadPlatform() {
-    const platformInfo = await window.electronAPI.systemAction(
-      SystemAction.PLATFORM,
-    );
+    const platformInfo = await window.electronAPI.systemAction(SystemAction.PLATFORM);
 
     if (platformInfo) {
       setPlatform(platformInfo);
@@ -20,10 +20,10 @@ function Layout({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <>
+    <div className="flex h-screen flex-col overflow-hidden bg-background">
       {platform === "darwin" ? <Navbar /> : null}
       {children}
-    </>
+    </div>
   );
 }
 
