@@ -1,7 +1,8 @@
-import { CLIPBOARD_UPDATE_CHANNEL } from "@/types/channels";
 import { ipcMain } from "electron";
+
+import { CLIPBOARD_ACTION_CHANNEL } from "@/types/channels";
 import { handleClipboardAction } from "../utils/clipboard-handlers";
 
 export function clipboardIpcInit() {
-  ipcMain.handle(CLIPBOARD_UPDATE_CHANNEL, handleClipboardAction);
+  ipcMain.handle(CLIPBOARD_ACTION_CHANNEL, handleClipboardAction);
 }

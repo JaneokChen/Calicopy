@@ -2,6 +2,8 @@ export const WINDOW_ACTION_CHANNEL = "window:action";
 
 export const CHANGE_TITLE_CHANNEL = "change:title";
 
+export const CLIPBOARD_ACTION_CHANNEL = "clipboarad:action";
+
 export const CLIPBOARD_UPDATE_CHANNEL = "clipboard:update";
 
 export const SETTING_ACTION_CHANNEL = "setting:action";
