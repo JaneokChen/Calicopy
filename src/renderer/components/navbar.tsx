@@ -1,40 +1,52 @@
-import {
-  FrameCornersIcon,
-  MinusIcon,
-  XSquareIcon,
-} from "@phosphor-icons/react";
+import { ClipboardTextIcon, FrameCornersIcon, MinusIcon, XSquareIcon } from "@phosphor-icons/react";
+
+import { Button } from "@/renderer/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/renderer/components/ui/tooltip";
 import { WindowAction } from "@/types/window-action";
+
+const windowControls = [
+  { action: WindowAction.MINIMIZE, label: "Minimize", icon: MinusIcon },
+  {
+    action: WindowAction.MAXIMIZE,
+    label: "Maximize",
+    icon: FrameCornersIcon,
+  },
+  { action: WindowAction.CLOSE, label: "Close", icon: XSquareIcon },
+] as const;
 
 function Navbar() {
   const windowAction = window.electronAPI.windowAction;
 
   return (
-    <nav className="navbar bg-base-100 shadow-sm sm:p-2 sm:min-h-4 p-1 min-h-2">
-      <div className="flex-1">
-        <a className="btn btn-ghost sm:text-xl text-sm">SyncPaste</a>
+    <nav className="flex h-11 shrink-0 items-center justify-between border-b bg-background px-3">
+      <div className="flex items-center gap-2">
+        <ClipboardTextIcon className="text-muted-foreground" />
+        <span className="font-heading text-sm font-semibold tracking-tight">easyPaste</span>
       </div>
-      <div className="flex-none">
-        <button
-          className="btn btn-square btn-ghost sm:btn-md btn-sm tooltip tooltip-bottom"
-          data-tip={WindowAction.MINIMIZE}
-          onClick={() => windowAction(WindowAction.MINIMIZE)}
-        >
-          <MinusIcon size={52} color="#f1c332" weight="thin" />
-        </button>
-        <button
-          className="btn btn-square btn-ghost sm:btn-md btn-sm tooltip tooltip-bottom"
-          data-tip={WindowAction.MAXIMIZE}
-          onClick={() => windowAction(WindowAction.MAXIMIZE)}
-        >
-          <FrameCornersIcon size={52} color="#59bb57" weight="thin" />
-        </button>
-        <button
-          className="btn btn-square btn-ghost sm:btn-md btn-sm tooltip tooltip-bottom"
-          data-tip={WindowAction.CLOSE}
-          onClick={() => windowAction(WindowAction.CLOSE)}
-        >
-          <XSquareIcon size={52} color="#eb6058" weight="thin" />
-        </button>
+
+      <div className="flex items-center gap-1">
+        {windowControls.map(({ action, label, icon: Icon }) => (
+          <Tooltip key={action}>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={label}
+                  className={
+                    action === WindowAction.CLOSE
+                      ? "hover:bg-destructive/10 hover:text-destructive"
+                      : undefined
+                  }
+                  onClick={() => windowAction(action)}
+                />
+              }
+            >
+              <Icon />
+            </TooltipTrigger>
+            <TooltipContent side="bottom">{label}</TooltipContent>
+          </Tooltip>
+        ))}
       </div>
     </nav>
   );
