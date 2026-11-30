@@ -1,9 +1,18 @@
-import { BrowserWindow, IpcMainInvokeEvent, app } from "electron";
+import {
+  BrowserWindow,
+  IpcMainInvokeEvent,
+  app,
+  clipboard,
+  systemPreferences,
+} from "electron";
 import { DatabaseSync } from "node:sqlite";
 
 import { ClipboardAction, ClipboardHistory } from "@/types/clipboard";
 import { ClipboardWatcherJs, startWatch, getText } from "@crosscopy/clipboard";
 import { CLIPBOARD_UPDATE_CHANNEL } from "@/types/channels";
+import { IS_MAC } from "../consts";
+
+import robot from "robotjs";
 
 const userDataDir = app.getPath("userData");
 const database = new DatabaseSync(`${userDataDir}/clipboard_history.db`);
@@ -15,10 +24,19 @@ let ignoredClipboardText: string | null = null;
 export function registerMainWindow(window: BrowserWindow) {
   // TODO
   mainWindow = window;
+
   window.on("closed", () => {
     mainWindow = null;
   });
 }
+
+database.exec(`
+  CREATE TABLE IF NOT EXISTS clipboard_history (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    content TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  )
+`);
 
 // TODO
 const insertClipboardHistory = database.prepare(
@@ -27,6 +45,14 @@ const insertClipboardHistory = database.prepare(
 
 const queryClipboardHistory = database.prepare(
   "SELECT * FROM clipboard_history ORDER BY created_at DESC",
+);
+
+const queryClipboardHistoryById = database.prepare(
+  "SELECT content FROM clipboard_history WHERE id = ?",
+);
+
+const deleteClipboardHistory = database.prepare(
+  "DELETE FROM clipboard_history WHERE id = ?",
 );
 
 export function startMonitor() {
@@ -63,5 +89,60 @@ export function handleClipboardAction(
 ) {
   if (action === ClipboardAction.GET_HISTORIES) {
     const clipboardHistory = queryClipboardHistory.all() as ClipboardHistory[];
+    return clipboardHistory;
   }
+
+  if (action === ClipboardAction.STOP_MONITOR) {
+    watcher?.stop();
+    watcher = null;
+  }
+
+  if (action === ClipboardAction.DELETE_HISTORY && historyId) {
+    const result = deleteClipboardHistory.run(historyId);
+    return result.changes > 0;
+  }
+
+  if (action === ClipboardAction.START_MONITOR) {
+    startMonitor();
+  }
+
+  if (action === ClipboardAction.PASTE_HISTORY && historyId !== undefined) {
+    return pasteHistory(historyId);
+  }
+}
+
+async function pasteHistory(id: number) {
+  if (IS_MAC && !systemPreferences.isTrustedAccessibilityClient(true)) {
+    return false;
+  }
+
+  const clipboardHistory = queryClipboardHistoryById.get(id) as
+    | {
+        content: string;
+      }
+    | undefined;
+
+  if (!clipboardHistory) {
+    return false;
+  }
+
+  ignoredClipboardText = clipboardHistory.content;
+
+  try {
+    await clipboard.writeText(clipboardHistory.content);
+  } catch (error) {
+    console.log(error);
+    ignoredClipboardText = null;
+  }
+
+  if (IS_MAC) {
+    app.hide();
+  } else {
+    mainWindow?.minimize();
+  }
+
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  robot.keyTap("v", IS_MAC ? "command" : "control");
+
+  return true;
 }
