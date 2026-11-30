@@ -611,7 +611,7 @@ var createWindow = () => {
 		frame: false,
 		webPreferences: { preload: node_path.default.join(__dirname, "preload.cjs") }
 	});
-	mainWindow.loadURL("http://localhost:5173");
+	mainWindow.loadURL("http://localhost:5174");
 	mainWindow.once("ready-to-show", () => {
 		mainWindow.show();
 	});
