@@ -19,8 +19,12 @@ contextBridge.exposeInMainWorld("electronAPI", {
   clipboardAction: (action: ClipboardAction, historyId?: number) =>
     ipcRenderer.invoke(CLIPBOARD_ACTION_CHANNEL, action, historyId),
 
-  onUpdateClipboard: (callback: () => void) =>
-    ipcRenderer.on(CLIPBOARD_UPDATE_CHANNEL, () => callback()),
+  onUpdateClipboard: (callback: () => void) => {
+    const listener = () => callback();
+    ipcRenderer.on(CLIPBOARD_UPDATE_CHANNEL, listener);
+
+    return () => ipcRenderer.removeListener(CLIPBOARD_UPDATE_CHANNEL, listener);
+  },
 
   changeWindowTitle: (title: string) =>
     ipcRenderer.send(CHANGE_TITLE_CHANNEL, title),

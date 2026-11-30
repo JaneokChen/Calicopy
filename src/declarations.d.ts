@@ -11,7 +11,7 @@ export interface IElectronAPI {
     action: ClipboardAction,
     historyId?: number,
   ) => Promise<void | ClipboardHistory[] | boolean>;
-  onUpdateClipboard: (callback: () => void) => void;
+  onUpdateClipboard: (callback: () => void) => () => void;
   changeWindowTitle: (title: string) => void;
   settingAction: (
     action: SettingAction,

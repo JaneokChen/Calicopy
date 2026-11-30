@@ -1,5 +1,4 @@
-import { app, BrowserWindow, clipboard, ipcMain } from "electron";
-import path from "node:path";
+import { app, BrowserWindow } from "electron";
 import started from "electron-squirrel-startup";
 import { ClipboardWatcherJs } from "@crosscopy/clipboard";
 import { createMainWindow } from "./windows/main-window";
@@ -43,7 +42,7 @@ app.whenReady().then(() => {
 
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) {
-      createMainWindow();
+      registerMainWindow(createMainWindow());
     }
   });
 });

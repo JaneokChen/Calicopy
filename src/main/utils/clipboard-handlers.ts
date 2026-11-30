@@ -22,7 +22,10 @@ let watcher: ClipboardWatcherJs | null = null;
 let ignoredClipboardText: string | null = null;
 
 export function registerMainWindow(window: BrowserWindow) {
-  // TODO
+  if (mainWindow === window) {
+    return;
+  }
+
   mainWindow = window;
 
   window.on("closed", () => {
@@ -44,7 +47,11 @@ const insertClipboardHistory = database.prepare(
 );
 
 const queryClipboardHistory = database.prepare(
-  "SELECT * FROM clipboard_history ORDER BY created_at DESC",
+  "SELECT * FROM clipboard_history ORDER BY id DESC",
+);
+
+const queryLatestClipboardHistory = database.prepare(
+  "SELECT content FROM clipboard_history ORDER BY id DESC LIMIT 1",
 );
 
 const queryClipboardHistoryById = database.prepare(
@@ -61,21 +68,35 @@ export function startMonitor() {
   }
 
   watcher = startWatch(async () => {
-    const text = await getText();
+    try {
+      const text = await getText();
 
-    if (ignoredClipboardText) {
-      const ignoredText = ignoredClipboardText;
-      ignoredClipboardText = null;
+      if (!text) {
+        return;
+      }
 
-      if (ignoredText === text) {
+      if (ignoredClipboardText !== null) {
+        const ignoredText = ignoredClipboardText;
+        ignoredClipboardText = null;
+
+        if (ignoredText === text) {
+          return;
+        }
+      }
+
+      const latest = queryLatestClipboardHistory.get() as
+        | { content: string }
+        | undefined;
+
+      if (latest?.content === text) {
         return;
       }
 
       insertClipboardHistory.run(text);
 
-      if (mainWindow) {
-        mainWindow.webContents.send(CLIPBOARD_UPDATE_CHANNEL);
-      }
+      mainWindow?.webContents.send(CLIPBOARD_UPDATE_CHANNEL);
+    } catch (error) {
+      console.error("clipboard watcher failed:", error);
     }
   });
 

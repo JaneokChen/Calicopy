@@ -5,6 +5,7 @@ import { getAssetPath } from "./utils/asset-utils";
 import { IS_MAC } from "./consts";
 import { createMainWindow } from "./windows/main-window";
 import { createSettingWindow } from "./windows/setting-window";
+import { registerMainWindow } from "./utils/clipboard-handlers";
 
 const gearIcon = IS_MAC
   ? nativeImage.createMenuSymbol("gear")
@@ -55,6 +56,8 @@ export function initTray() {
 
   tray.on("click", () => {
     const mainWindow = createMainWindow();
+
+    registerMainWindow(mainWindow);
 
     if (!mainWindow.isVisible()) {
       mainWindow.show();

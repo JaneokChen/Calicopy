@@ -13,11 +13,8 @@ function Home() {
 
   useEffect(() => {
     loadClipboardHistory();
+    return onUpdateClipboard(loadClipboardHistory);
   }, []);
-
-  onUpdateClipboard(() => {
-    loadClipboardHistory();
-  });
 
   async function loadClipboardHistory() {
     const clipboardHistoryList = await clipboardAction(
