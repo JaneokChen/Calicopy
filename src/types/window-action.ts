@@ -1,5 +1,5 @@
 export enum WindowAction {
-  MAXIMIZW = "maximize",
+  MAXIMIZE = "maximize",
   MINIMIZE = "minimize",
   CLOSE = "close",
 }

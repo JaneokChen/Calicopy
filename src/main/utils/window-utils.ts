@@ -9,7 +9,7 @@ export function handleWindowAction(event: IpcMainEvent, action: WindowAction) {
     return;
   }
 
-  if (action === WindowAction.MAXIMIZW) {
+  if (action === WindowAction.MAXIMIZE) {
     window.maximize();
     return;
   }

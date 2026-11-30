@@ -1,5 +1,5 @@
 import { contextBridge, ipcRenderer } from "electron";
-import { WindowAction } from "./types/window-action";
+import { WindowAction } from "../types/window-action";
 import {
   CHANGE_TITLE_CHANNEL,
   CLIPBOARD_ACTION_CHANNEL,
@@ -7,10 +7,10 @@ import {
   SETTING_ACTION_CHANNEL,
   SYSTEM_INFO_CHANNEL,
   WINDOW_ACTION_CHANNEL,
-} from "./types/channels";
-import { ClipboardAction } from "./types/clipboard";
-import { SettingAction, SettingKey, SettingValue } from "./types/setting";
-import { SystemAction } from "./types/system";
+} from "../types/channels";
+import { ClipboardAction } from "../types/clipboard";
+import { SettingAction, SettingKey, SettingValue } from "../types/setting";
+import { SystemAction } from "../types/system";
 
 contextBridge.exposeInMainWorld("electronAPI", {
   windowAction: (action: WindowAction) =>
@@ -28,7 +28,7 @@ contextBridge.exposeInMainWorld("electronAPI", {
   settingAction: (
     action: SettingAction,
     settingKey: SettingKey,
-    settingValue: SettingValue,
+    settingValue?: SettingValue,
   ) =>
     ipcRenderer.invoke(
       SETTING_ACTION_CHANNEL,

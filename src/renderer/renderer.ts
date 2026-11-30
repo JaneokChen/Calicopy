@@ -12,9 +12,9 @@
  * https://electronjs.org/docs/tutorial/security
  */
 
-import './index.css';
-import './app'
+import "./index.css";
+import "./app";
 
 console.log(
-  '👋 This message is being logged by the renderer process, included via Vite',
+  "👋 This message is being logged by the renderer process, included via Vite",
 );
