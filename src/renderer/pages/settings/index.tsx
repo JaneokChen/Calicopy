@@ -1,44 +1,56 @@
 import { GearIcon, InfoIcon } from "@phosphor-icons/react";
-import { Activity, useState } from "react";
+import { useState } from "react";
+
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/renderer/components/ui/tabs";
+import About from "./about";
 import General from "./general";
+
+type SettingsTab = "general" | "about";
+
+function getInitialTab(): SettingsTab {
+  return window.location.hash.split("/")[1] === "about" ? "about" : "general";
+}
 
 function Settings() {
   const { changeWindowTitle } = window.electronAPI;
-  const [tab, setTab] = useState(window.location.hash.split("/")[1]);
+  const [tab, setTab] = useState<SettingsTab>(getInitialTab);
 
-  function handleClick(newTab: "general" | "about") {
-    setTab(newTab);
-    changeWindowTitle(newTab);
+  function handleTabChange(value: string) {
+    const nextTab: SettingsTab = value === "about" ? "about" : "general";
+
+    setTab(nextTab);
+    changeWindowTitle(nextTab);
   }
 
   return (
-    <>
-      <nav className="navbar bg-base-100 shadow-sm grid grid-cols-4 gap-2">
-        <div className="col-end-1"></div>
-        <div className="col-start-1"></div>
+    <Tabs value={tab} onValueChange={handleTabChange} className="h-screen gap-0">
+      <header className="flex shrink-0 items-center justify-between gap-4 border-b bg-background px-4 py-3">
+        <div className="flex items-center gap-2">
+          <GearIcon className="text-muted-foreground" />
+          <span className="font-heading text-sm font-medium">Settings</span>
+        </div>
 
-        <button
-          className={`btn ${tab === "general" ? "btn-active" : ""}`}
-          onClick={() => handleClick("general")}
-        >
-          <GearIcon size={24} weight="thin" />
-          General
-        </button>
-        <button
-          className={`btn ${tab === "about" ? "btn-active" : ""}`}
-          onClick={() => handleClick("about")}
-        >
-          <InfoIcon size={24} weight="thin" />
-          About
-        </button>
-      </nav>
+        <TabsList>
+          <TabsTrigger value="general">
+            <GearIcon data-icon="inline-start" />
+            General
+          </TabsTrigger>
+          <TabsTrigger value="about">
+            <InfoIcon data-icon="inline-start" />
+            About
+          </TabsTrigger>
+        </TabsList>
+      </header>
 
-      <main className="flex justify-center">
-        <Activity mode={tab === "general" ? "visible" : "hidden"}>
+      <main className="min-h-0 flex-1 overflow-y-auto p-6">
+        <TabsContent value="general">
           <General />
-        </Activity>
+        </TabsContent>
+        <TabsContent value="about">
+          <About />
+        </TabsContent>
       </main>
-    </>
+    </Tabs>
   );
 }
 

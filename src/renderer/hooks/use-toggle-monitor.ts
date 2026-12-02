@@ -1,6 +1,4 @@
-// TODO
-
-import { useState, useEffect, ChangeEvent } from "react";
+import { useEffect, useState } from "react";
 
 import { ClipboardAction } from "@/types/clipboard";
 import { SettingAction } from "@/types/setting";
@@ -14,26 +12,19 @@ export function useToggleMonitor() {
   }, []);
 
   async function loadConfig() {
-    const isStopMonitorConfig = await settingAction(
-      SettingAction.GET_SETTING,
-      "isMonitorStop",
-    );
+    const isStopMonitorConfig = await settingAction(SettingAction.GET_SETTING, "isMonitorStop");
 
     if (typeof isStopMonitorConfig === "boolean") {
       setIsStopMonitor(isStopMonitorConfig);
     }
   }
 
-  async function handleChange(event: ChangeEvent) {
-    const { checked } = event.target as HTMLInputElement;
-
+  async function handleChange(checked: boolean) {
     setIsStopMonitor(checked);
 
     await settingAction(SettingAction.SET_SETTING, "isMonitorStop", checked);
 
-    await clipboardAction(
-      checked ? ClipboardAction.STOP_MONITOR : ClipboardAction.START_MONITOR,
-    );
+    await clipboardAction(checked ? ClipboardAction.STOP_MONITOR : ClipboardAction.START_MONITOR);
   }
 
   return {

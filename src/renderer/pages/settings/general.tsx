@@ -1,24 +1,46 @@
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/renderer/components/ui/card";
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+} from "@/renderer/components/ui/field";
+import { Switch } from "@/renderer/components/ui/switch";
 import { useToggleMonitor } from "@/renderer/hooks/use-toggle-monitor";
 
 function General() {
   const { handleChange, isStopMonitor } = useToggleMonitor();
 
   return (
-    <section>
-      <fieldset className="fieldset bg-base-100 border-base-300 rounded-box w-64 border p-4">
-        <legend className="fieldset-legend">General options</legend>
-        <label className="label">
-          <input
-            type="checkbox"
-            defaultChecked
-            className="checkbox"
-            onChange={handleChange}
-            checked={isStopMonitor}
-          />
-          Stop Monitor
-        </label>
-      </fieldset>
-    </section>
+    <div className="mx-auto w-full max-w-xl">
+      <Card>
+        <CardHeader>
+          <CardTitle>Clipboard monitoring</CardTitle>
+          <CardDescription>Choose whether easyPaste records new clipboard entries.</CardDescription>
+        </CardHeader>
+
+        <CardContent>
+          <FieldGroup>
+            <Field orientation="horizontal">
+              <FieldContent>
+                <FieldLabel htmlFor="stop-monitor">Stop monitoring</FieldLabel>
+                <FieldDescription>
+                  Pause recording new entries. Existing history stays available.
+                </FieldDescription>
+              </FieldContent>
+              <Switch id="stop-monitor" checked={isStopMonitor} onCheckedChange={handleChange} />
+            </Field>
+          </FieldGroup>
+        </CardContent>
+      </Card>
+    </div>
   );
 }
 
