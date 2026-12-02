@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Soft warm app icon tile background -->
+    <linearGradient id="bg1" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.35" cy="0.25" r="0.75">
+      <stop offset="0%" stop-color="#FFEAD0" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFEAD0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="boardFill1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F3A257"/>
+      <stop offset="100%" stop-color="#DE8334"/>
+    </linearGradient>
+    <linearGradient id="clipMetal1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#767B80"/>
+      <stop offset="100%" stop-color="#4A4E52"/>
+    </linearGradient>
+    <!-- Clip path for the cat body so calico patches stay strictly inside the silhouette -->
+    <clipPath id="catBodyClip1">
+      <path d="M 272 128
+               C 234 152, 200 220, 198 258
+               C 178 292, 180 344, 194 374
+               C 162 430, 150 510, 186 588
+               C 214 646, 224 720, 212 786
+               C 192 794, 178 812, 182 830
+               L 536 830
+               C 590 830, 616 742, 608 656
+               C 598 552, 536 472, 434 422
+               C 388 398, 378 372, 378 352
+               C 418 352, 444 332, 446 292
+               C 446 266, 430 246, 412 224
+               C 394 198, 384 156, 366 138
+               C 348 150, 332 174, 322 192
+               C 306 164, 290 138, 272 128 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- App Icon Squircle Base -->
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#bg1)"/>
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#glow1)"/>
+  <rect x="36" y="36" width="952" height="952" rx="212" fill="none" stroke="#E6DEC8" stroke-width="6"/>
+
+  <!-- Soft Ground Shadow -->
+  <ellipse cx="485" cy="836" rx="340" ry="24" fill="#DFD5C5" opacity="0.75"/>
+
+  <!-- ================= RIGHT: FULL FILLED CLIPBOARD (TUCKED BEHIND CAT) ================= -->
+  <g transform="translate(656, 520) rotate(4) translate(-656, -520)">
+    <!-- Clipboard drop shadow -->
+    <rect x="478" y="268" width="368" height="528" rx="48" fill="#D9CEBD" opacity="0.6"/>
+
+    <!-- Clipboard wooden/amber backing board -->
+    <rect x="464" y="252" width="368" height="528" rx="46" fill="url(#boardFill1)" stroke="#383C40" stroke-width="20" stroke-linejoin="round"/>
+    <!-- Inner board highlight rim -->
+    <rect x="484" y="272" width="328" height="488" rx="32" fill="none" stroke="#F9BE82" stroke-width="6" opacity="0.55"/>
+
+    <!-- White paper sheet on clipboard -->
+    <rect x="502" y="294" width="292" height="444" rx="24" fill="#FCFBF7" stroke="#383C40" stroke-width="16" stroke-linejoin="round"/>
+    <!-- Subtle warm shadow along left/bottom of paper -->
+    <path d="M 518 310 L 518 722 L 778 722" fill="none" stroke="#EFE6D5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Clipboard content: Calico-themed copied snippet lines -->
+    <rect x="546" y="378" width="136" height="22" rx="11" fill="#EE964B"/>
+    <rect x="546" y="424" width="204" height="18" rx="9" fill="#D5CBB8"/>
+    <rect x="546" y="464" width="176" height="18" rx="9" fill="#D5CBB8"/>
+    <!-- Second copied card block -->
+    <rect x="542" y="518" width="212" height="96" rx="16" fill="#F5EFE4" stroke="#E2D7C3" stroke-width="6"/>
+    <circle cx="578" cy="566" r="16" fill="#EE964B"/>
+    <rect x="610" y="548" width="118" height="14" rx="7" fill="#ABA08E"/>
+    <rect x="610" y="574" width="84" height="14" rx="7" fill="#CBC1B0"/>
+
+    <!-- Top Clipboard Clamp (matching reference Ω-arch clip, now bold & solid) -->
+    <path d="M 564 298
+             L 564 256
+             C 564 236, 580 224, 600 224
+             L 614 224
+             C 618 194, 678 194, 682 224
+             L 696 224
+             C 716 224, 732 236, 732 256
+             L 732 298 Z"
+          fill="url(#clipMetal1)" stroke="#383C40" stroke-width="18" stroke-linejoin="round"/>
+    <circle cx="648" cy="226" r="11" fill="#FFFDF9"/>
+    <rect x="588" y="264" width="120" height="12" rx="6" fill="#999FA6" opacity="0.65"/>
+  </g>
+
+  <!-- ================= LEFT: ORIGINAL CALICO CAT (100% FAITHFUL SILHOUETTE & SPOTS) ================= -->
+  <g id="calicoCat1">
+    <!-- Far right ear (tucked behind head, facing right) -->
+    <path d="M 320 190 L 366 136 L 404 220 Z" fill="#3C4043" stroke="#383C40" stroke-width="20" stroke-linejoin="round"/>
+
+    <!-- Base Cream Body + Clipped Calico Patches -->
+    <g clip-path="url(#catBodyClip1)">
+      <!-- Cream white fur base -->
+      <rect x="140" y="110" width="500" height="740" fill="#FAF6EE"/>
+
+      <!-- Soft warm beige shading on chest, neck, and belly -->
+      <path d="M 194 374 C 245 385, 290 368, 340 342 C 310 415, 260 510, 278 635 C 292 720, 326 785, 366 830 L 160 830 L 150 374 Z" fill="#E8D8C1" opacity="0.72"/>
+      <!-- Soft shadow inside hind leg curve -->
+      <path d="M 380 575 C 335 620, 330 735, 392 785 C 445 825, 515 815, 540 830 L 330 830 L 320 570 Z" fill="#E5D4BC" opacity="0.65"/>
+
+      <!-- Head Orange Patch (forehead + right cheek down to eye) -->
+      <path d="M 278 160
+               C 325 162, 378 190, 412 242
+               C 418 274, 386 306, 338 300
+               C 295 294, 278 258, 272 212 Z"
+            fill="#EE964B"/>
+
+      <!-- Head Dark Charcoal Cap (left side of head & around left ear) -->
+      <path d="M 185 274
+               C 192 210, 232 145, 278 128
+               C 305 162, 316 206, 305 248
+               C 292 288, 244 292, 185 274 Z"
+            fill="#3B4043"/>
+
+      <!-- Shoulder / Upper Back Warm Orange Patch -->
+      <path d="M 332 426
+               C 378 402, 456 420, 496 476
+               C 518 532, 488 612, 428 624
+               C 368 636, 314 574, 308 508
+               C 304 462, 312 438, 332 426 Z"
+            fill="#EE964B"/>
+
+      <!-- Mid-Back Dark Charcoal Saddle Patch -->
+      <path d="M 412 410
+               C 480 430, 558 494, 584 584
+               C 548 606, 482 598, 446 548
+               C 416 504, 404 452, 412 410 Z"
+            fill="#3B4043"/>
+
+      <!-- Lower Back / Hip Orange Patch -->
+      <path d="M 442 592
+               C 504 578, 578 614, 606 688
+               C 618 756, 586 820, 524 832
+               C 482 832, 464 786, 468 728
+               C 472 668, 422 630, 442 592 Z"
+            fill="#EE964B"/>
+
+      <!-- Lower Haunch Round Dark Charcoal Spot -->
+      <path d="M 518 656
+               C 568 648, 610 688, 612 746
+               C 612 794, 578 826, 534 818
+               C 492 808, 476 762, 484 714
+               C 490 678, 500 660, 518 656 Z"
+            fill="#3B4043"/>
+
+      <!-- Subtle paw shadow details -->
+      <ellipse cx="222" cy="804" rx="26" ry="16" fill="#E4D2B9"/>
+      <ellipse cx="288" cy="804" rx="28" ry="16" fill="#E4D2B9"/>
+    </g>
+
+    <!-- Left/Main Ear (foreground) with warm coral-pink inner ear -->
+    <path d="M 202 254 C 206 208, 240 152, 272 128 C 296 146, 316 184, 322 222"
+          fill="#3B4043" stroke="#383C40" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 244 228 C 250 198, 266 170, 280 156 C 292 170, 300 196, 300 220 C 282 226, 260 228, 244 228 Z"
+          fill="#E89572" stroke="#383C40" stroke-width="12" stroke-linejoin="round"/>
+
+    <!-- Cat Main Outer Silhouette Outline -->
+    <path d="M 272 128
+             C 234 152, 200 220, 198 258
+             C 178 292, 180 344, 194 374
+             C 162 430, 150 510, 186 588
+             C 214 646, 224 720, 212 786
+             C 192 794, 178 812, 182 830
+             L 536 830
+             C 590 830, 616 742, 608 656
+             C 598 552, 536 472, 434 422
+             C 388 398, 378 372, 378 352
+             C 418 352, 444 332, 446 292
+             C 446 266, 430 246, 412 224
+             C 394 198, 384 156, 366 138
+             C 348 150, 332 174, 322 192
+             C 306 164, 290 138, 272 128 Z"
+          fill="none" stroke="#383C40" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Facial feature: Sleek almond eye looking back toward the clipboard -->
+    <path d="M 356 266 C 370 254, 390 258, 398 272 C 384 282, 366 280, 356 266 Z"
+          fill="#383C40" stroke="#383C40" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Internal anatomical lines (exactly matching the reference image!) -->
+    <!-- Front leg vertical separation line -->
+    <path d="M 254 614 C 254 680, 246 760, 238 830"
+          fill="none" stroke="#383C40" stroke-width="18" stroke-linecap="round"/>
+    <!-- Inner chest/foreleg line -->
+    <path d="M 326 576 C 322 654, 316 742, 316 830"
+          fill="none" stroke="#383C40" stroke-width="18" stroke-linecap="round"/>
+    <!-- Hind leg folded knee curve -->
+    <path d="M 412 612 C 358 648, 356 756, 424 794 C 456 812, 492 808, 514 798"
+          fill="none" stroke="#383C40" stroke-width="18" stroke-linecap="round"/>
+    <!-- Hind paw toe crease -->
+    <path d="M 342 796 C 368 794, 396 806, 408 830"
+          fill="none" stroke="#383C40" stroke-width="16" stroke-linecap="round"/>
+
+    <!-- ================= S-CURVED CALICO TAIL INTEGRATING WITH THE CLIPBOARD ================= -->
+    <!-- The tail flows smoothly from the cat's base (536,804), sweeps across the front of the clipboard bottom,
+         curves up in a graceful S-shape, and playfully taps the clipboard's middle card -->
+    <mask id="tailMask1">
+      <path d="M 526 798
+               C 635 804, 718 752, 708 660
+               C 698 576, 616 534, 620 452
+               C 624 388, 682 356, 730 372"
+            fill="none" stroke="#FFFFFF" stroke-width="52" stroke-linecap="round"/>
+    </mask>
+
+    <!-- Tail outer dark border -->
+    <path d="M 526 798
+             C 635 804, 718 752, 708 660
+             C 698 576, 616 534, 620 452
+             C 624 388, 682 356, 730 372"
+          fill="none" stroke="#383C40" stroke-width="88" stroke-linecap="round"/>
+
+    <!-- Tail inner fill (Cream base + Calico segments) -->
+    <g mask="url(#tailMask1)">
+      <rect x="480" y="310" width="320" height="540" fill="#FAF6EE"/>
+      <!-- Warm cream shadow along inner curve -->
+      <path d="M 526 798 C 635 804, 718 752, 708 660 C 698 576, 616 534, 620 452"
+            fill="none" stroke="#E8D8C1" stroke-width="24" transform="translate(-12, 8)"/>
+      <!-- Dark charcoal base of tail -->
+      <circle cx="576" cy="792" r="76" fill="#3B4043"/>
+      <!-- Orange middle band of tail -->
+      <ellipse cx="702" cy="654" rx="78" ry="86" fill="#EE964B"/>
+      <!-- Charcoal tip of tail -->
+      <circle cx="728" cy="372" r="46" fill="#3B4043"/>
+    </g>
+  </g>
+</svg>

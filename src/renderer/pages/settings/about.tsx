@@ -13,8 +13,10 @@ function About() {
     <div className="mx-auto w-full max-w-xl">
       <Card>
         <CardHeader>
-          <CardTitle>easyPaste</CardTitle>
-          <CardDescription>Clipboard history and quick paste for your desktop.</CardDescription>
+          <CardTitle>Calicopy</CardTitle>
+          <CardDescription>
+            Clipboard history and quick paste for your desktop.
+          </CardDescription>
         </CardHeader>
 
         <CardContent className="flex flex-col gap-3">

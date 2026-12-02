@@ -10,7 +10,9 @@ import { FuseV1Options, FuseVersion } from '@electron/fuses';
 const config: ForgeConfig = {
   packagerConfig: {
     asar: true,
-    icon: `${import.meta.dirname}/assets/app.png`
+    // Extension is resolved per platform by electron-packager:
+    // .icns on macOS, .ico on Windows, .png on Linux
+    icon: `${import.meta.dirname}/assets/icon`
 
   },
   rebuildConfig: {},

@@ -1,4 +1,6 @@
-# easyPaste
+# Calicopy
+
+A simple, elegant clipboard history manager, looked after by a calico cat.
 
 English | [简体中文](README.zh-CN.md)
 

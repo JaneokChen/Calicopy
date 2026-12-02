@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg3" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#F3ECE0"/>
+    </linearGradient>
+    <linearGradient id="boardFill3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E7DAC6"/>
+      <stop offset="100%" stop-color="#D2C1A8"/>
+    </linearGradient>
+    <clipPath id="catBodyClip3">
+      <path d="M 242 158
+               C 204 182, 170 250, 168 288
+               C 148 322, 150 374, 164 404
+               C 132 460, 120 540, 156 618
+               C 184 676, 194 750, 182 816
+               C 162 824, 148 842, 152 860
+               L 506 860
+               C 560 860, 586 772, 578 686
+               C 568 582, 506 502, 404 452
+               C 358 428, 348 402, 348 382
+               C 388 382, 414 362, 416 322
+               C 416 296, 400 276, 382 254
+               C 364 228, 354 186, 336 168
+               C 318 180, 302 204, 292 222
+               C 276 194, 260 168, 242 158 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- App Icon Squircle Base -->
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#bg3)"/>
+  <rect x="36" y="36" width="952" height="952" rx="212" fill="none" stroke="#E5DCCB" stroke-width="6"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="490" cy="864" rx="350" ry="24" fill="#DDD2C0" opacity="0.75"/>
+
+  <!-- ================= RIGHT: FULL FILLED CLIPBOARD BOARD & PAPER ================= -->
+  <!-- Warm sand-toned clipboard backing board -->
+  <rect x="462" y="256" width="384" height="568" rx="48" fill="url(#boardFill3)" stroke="#383C40" stroke-width="20" stroke-linejoin="round"/>
+  <!-- Crisp white paper sheet -->
+  <rect x="498" y="294" width="312" height="492" rx="28" fill="#FFFDF9" stroke="#383C40" stroke-width="16" stroke-linejoin="round"/>
+
+  <!-- Copied items on the paper -->
+  <rect x="542" y="378" width="160" height="24" rx="12" fill="#EE964B"/>
+  <rect x="542" y="424" width="224" height="18" rx="9" fill="#D5CBB8"/>
+  <rect x="542" y="462" width="192" height="18" rx="9" fill="#D5CBB8"/>
+  <!-- Second snippet block -->
+  <rect x="542" y="522" width="224" height="114" rx="18" fill="#F6F0E4" stroke="#E4DAC8" stroke-width="6"/>
+  <rect x="568" y="552" width="110" height="18" rx="9" fill="#3B4043" opacity="0.75"/>
+  <rect x="568" y="586" width="168" height="16" rx="8" fill="#C4B8A3"/>
+
+  <!-- ================= CONTINUOUS S-TAIL THAT BECOMES THE CLIPBOARD CLAMP ================= -->
+  <!-- Notice how the tail flows from the cat's base (498,828) around the S-curve up to (654,242),
+       where the tail tip directly forms the Ω-shaped clipboard clamp pressing the paper! -->
+  <mask id="tailClipMask3">
+    <path d="M 496 828
+             C 620 834, 718 764, 704 640
+             C 688 518, 582 478, 594 358
+             C 604 274, 650 246, 706 254"
+          fill="none" stroke="#FFFFFF" stroke-width="50" stroke-linecap="round"/>
+  </mask>
+
+  <!-- Tail outer dark border -->
+  <path d="M 496 828
+           C 620 834, 718 764, 704 640
+           C 688 518, 582 478, 594 358
+           C 604 274, 650 246, 706 254"
+        fill="none" stroke="#383C40" stroke-width="86" stroke-linecap="round"/>
+
+  <!-- Tail inner fill (Calico bands) -->
+  <g mask="url(#tailClipMask3)">
+    <rect x="460" y="200" width="320" height="680" fill="#FAF6EE"/>
+    <circle cx="548" cy="822" r="76" fill="#3B4043"/>
+    <ellipse cx="696" cy="642" rx="80" ry="96" fill="#EE964B"/>
+    <circle cx="602" cy="368" r="56" fill="#FAF6EE"/>
+  </g>
+
+  <!-- The Tail-Tip Clamp! Seamlessly continuing the tail at the top of the clipboard -->
+  <path d="M 566 302
+           L 566 258
+           C 566 238, 584 224, 606 224
+           L 622 224
+           C 626 190, 682 190, 686 224
+           L 702 224
+           C 724 224, 742 238, 742 258
+           L 742 302 Z"
+        fill="#EE964B" stroke="#383C40" stroke-width="18" stroke-linejoin="round"/>
+  <!-- Calico dark spot on right side of the tail-clamp + clamp hole -->
+  <path d="M 672 224 L 702 224 C 724 224, 742 238, 742 258 L 742 302 L 664 302 Z"
+        fill="#3B4043"/>
+  <path d="M 566 302 L 566 258 C 566 238, 584 224, 606 224 L 622 224 C 626 190, 682 190, 686 224 L 702 224 C 724 224, 742 238, 742 258 L 742 302 Z"
+        fill="none" stroke="#383C40" stroke-width="18" stroke-linejoin="round"/>
+  <circle cx="654" cy="228" r="12" fill="#FFFDF9"/>
+  <rect x="594" y="266" width="120" height="12" rx="6" fill="#FAF6EE" opacity="0.85"/>
+
+  <!-- ================= LEFT: ORIGINAL CALICO CAT ================= -->
+  <g id="calicoCat3">
+    <path d="M 290 220 L 336 166 L 374 250 Z" fill="#3C4043" stroke="#383C40" stroke-width="20" stroke-linejoin="round"/>
+
+    <g clip-path="url(#catBodyClip3)">
+      <rect x="110" y="140" width="500" height="740" fill="#FAF6EE"/>
+      <path d="M 164 404 C 215 415, 260 398, 310 372 C 280 445, 230 540, 248 665 C 262 750, 296 815, 336 860 L 130 860 L 120 404 Z" fill="#E8D8C1" opacity="0.72"/>
+      <path d="M 350 605 C 305 650, 300 765, 362 815 C 415 855, 485 845, 510 860 L 300 860 L 290 600 Z" fill="#E5D4BC" opacity="0.65"/>
+
+      <!-- Head Orange Patch -->
+      <path d="M 248 190 C 295 192, 348 220, 382 272 C 388 304, 356 336, 308 330 C 265 324, 248 288, 242 242 Z" fill="#EE964B"/>
+      <!-- Head Dark Cap -->
+      <path d="M 155 304 C 162 240, 202 175, 248 158 C 275 192, 286 236, 275 278 C 262 318, 214 322, 155 304 Z" fill="#3B4043"/>
+      <!-- Shoulder Orange Patch -->
+      <path d="M 302 456 C 348 432, 426 450, 466 506 C 488 562, 458 642, 398 654 C 338 666, 284 604, 278 538 C 274 492, 282 468, 302 456 Z" fill="#EE964B"/>
+      <!-- Back Dark Saddle -->
+      <path d="M 382 440 C 450 460, 528 524, 554 614 C 518 636, 452 628, 416 578 C 386 534, 374 482, 382 440 Z" fill="#3B4043"/>
+      <!-- Hip Orange Patch -->
+      <path d="M 412 622 C 474 608, 548 644, 576 718 C 588 786, 556 850, 494 862 C 452 862, 434 816, 438 758 C 442 698, 392 660, 412 622 Z" fill="#EE964B"/>
+      <!-- Haunch Dark Spot -->
+      <path d="M 488 686 C 538 678, 580 718, 582 776 C 582 824, 548 856, 504 848 C 462 838, 446 792, 454 744 C 460 708, 470 690, 488 686 Z" fill="#3B4043"/>
+
+      <ellipse cx="192" cy="834" rx="26" ry="16" fill="#E4D2B9"/>
+      <ellipse cx="258" cy="834" rx="28" ry="16" fill="#E4D2B9"/>
+    </g>
+
+    <!-- Foreground Left Ear -->
+    <path d="M 172 284 C 176 238, 210 182, 242 158 C 266 176, 286 214, 292 252"
+          fill="#3B4043" stroke="#383C40" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 214 258 C 220 228, 236 200, 250 186 C 262 200, 270 226, 270 250 C 252 256, 230 258, 214 258 Z"
+          fill="#E89572" stroke="#383C40" stroke-width="12" stroke-linejoin="round"/>
+
+    <!-- Cat Main Silhouette Outline -->
+    <path d="M 242 158
+             C 204 182, 170 250, 168 288
+             C 148 322, 150 374, 164 404
+             C 132 460, 120 540, 156 618
+             C 184 676, 194 750, 182 816
+             C 162 824, 148 842, 152 860
+             L 506 860
+             C 560 860, 586 772, 578 686
+             C 568 582, 506 502, 404 452
+             C 358 428, 348 402, 348 382
+             C 388 382, 414 362, 416 322
+             C 416 296, 400 276, 382 254
+             C 364 228, 354 186, 336 168
+             C 318 180, 302 204, 292 222
+             C 276 194, 260 168, 242 158 Z"
+          fill="none" stroke="#383C40" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Eye -->
+    <path d="M 326 296 C 340 284, 360 288, 368 302 C 354 312, 336 310, 326 296 Z"
+          fill="#383C40" stroke="#383C40" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Anatomical Leg Lines -->
+    <path d="M 224 644 C 224 710, 216 790, 208 860" fill="none" stroke="#383C40" stroke-width="18" stroke-linecap="round"/>
+    <path d="M 296 606 C 292 684, 286 772, 286 860" fill="none" stroke="#383C40" stroke-width="18" stroke-linecap="round"/>
+    <path d="M 382 642 C 328 678, 326 786, 394 824 C 426 842, 462 838, 484 828" fill="none" stroke="#383C40" stroke-width="18" stroke-linecap="round"/>
+    <path d="M 312 826 C 338 824, 366 836, 378 860" fill="none" stroke="#383C40" stroke-width="16" stroke-linecap="round"/>
+  </g>
+</svg>

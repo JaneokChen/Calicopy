@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Cozy warm charcoal-cocoa background that makes the cream/orange calico cat & white clipboard pop -->
+    <linearGradient id="bg4" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+      <stop offset="0%" stop-color="#4A3D33"/>
+      <stop offset="100%" stop-color="#2E251F"/>
+    </linearGradient>
+    <radialGradient id="glow4" cx="0.4" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#FFCF96" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFCF96" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="boardFill4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5A65B"/>
+      <stop offset="100%" stop-color="#D97E2E"/>
+    </linearGradient>
+    <clipPath id="catBodyClip4">
+      <path d="M 332 134
+               C 294 158, 260 226, 258 264
+               C 238 298, 240 350, 254 380
+               C 222 436, 210 516, 246 594
+               C 274 652, 284 726, 272 792
+               C 252 800, 238 818, 242 836
+               L 596 836
+               C 650 836, 676 748, 668 662
+               C 658 558, 596 478, 494 428
+               C 448 404, 438 378, 438 358
+               C 478 358, 504 338, 506 298
+               C 506 272, 490 252, 472 230
+               C 454 204, 444 162, 426 144
+               C 408 156, 392 180, 382 198
+               C 366 170, 350 144, 332 134 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- App Icon Squircle Base -->
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#bg4)"/>
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#glow4)"/>
+  <rect x="36" y="36" width="952" height="952" rx="212" fill="none" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="6"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="512" cy="846" rx="340" ry="26" fill="#1F1814" opacity="0.65"/>
+
+  <!-- ================= LAYER 1 (BACK): CALICO CAT BODY ================= -->
+  <g id="calicoCat4">
+    <!-- Far right ear -->
+    <path d="M 380 196 L 426 142 L 464 226 Z" fill="#3C4043" stroke="#24272A" stroke-width="20" stroke-linejoin="round"/>
+
+    <g clip-path="url(#catBodyClip4)">
+      <rect x="200" y="116" width="500" height="740" fill="#FAF6EE"/>
+      <path d="M 254 380 C 305 391, 350 374, 400 348 C 370 421, 320 516, 338 641 C 352 726, 386 791, 426 836 L 220 836 L 210 380 Z" fill="#E8D8C1" opacity="0.72"/>
+      <path d="M 440 581 C 395 626, 390 741, 452 791 C 505 831, 575 821, 600 836 L 390 836 L 380 576 Z" fill="#E5D4BC" opacity="0.65"/>
+
+      <!-- Head Orange Patch -->
+      <path d="M 338 166 C 385 168, 438 196, 472 248 C 478 280, 446 312, 398 306 C 355 300, 338 264, 332 218 Z" fill="#EE964B"/>
+      <!-- Head Dark Cap -->
+      <path d="M 245 280 C 252 216, 292 151, 338 134 C 365 168, 376 212, 365 254 C 352 294, 304 298, 245 280 Z" fill="#3B4043"/>
+      <!-- Shoulder Orange Patch -->
+      <path d="M 392 432 C 438 408, 516 426, 556 482 C 578 538, 548 618, 488 630 C 428 642, 374 580, 368 514 C 364 468, 372 444, 392 432 Z" fill="#EE964B"/>
+      <!-- Back Dark Saddle -->
+      <path d="M 472 416 C 540 436, 618 500, 644 590 C 608 612, 542 604, 506 554 C 476 510, 464 458, 472 416 Z" fill="#3B4043"/>
+      <!-- Hip Orange Patch -->
+      <path d="M 502 598 C 564 584, 638 620, 666 694 C 678 762, 646 826, 584 838 C 542 838, 524 792, 528 734 C 532 674, 482 636, 502 598 Z" fill="#EE964B"/>
+      <!-- Haunch Dark Spot -->
+      <path d="M 578 662 C 628 654, 670 694, 672 752 C 672 800, 638 832, 594 824 C 552 814, 536 768, 544 720 C 550 684, 560 666, 578 662 Z" fill="#3B4043"/>
+
+      <ellipse cx="282" cy="810" rx="26" ry="16" fill="#E4D2B9"/>
+      <ellipse cx="348" cy="810" rx="28" ry="16" fill="#E4D2B9"/>
+    </g>
+
+    <!-- Foreground Left Ear -->
+    <path d="M 262 260 C 266 214, 300 158, 332 134 C 356 152, 376 190, 382 228"
+          fill="#3B4043" stroke="#24272A" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 304 234 C 310 204, 326 176, 340 162 C 352 176, 360 202, 360 226 C 342 232, 320 234, 304 234 Z"
+          fill="#E89572" stroke="#24272A" stroke-width="12" stroke-linejoin="round"/>
+
+    <!-- Cat Main Silhouette Outline -->
+    <path d="M 332 134
+             C 294 158, 260 226, 258 264
+             C 238 298, 240 350, 254 380
+             C 222 436, 210 516, 246 594
+             C 274 652, 284 726, 272 792
+             C 252 800, 238 818, 242 836
+             L 596 836
+             C 650 836, 676 748, 668 662
+             C 658 558, 596 478, 494 428
+             C 448 404, 438 378, 438 358
+             C 478 358, 504 338, 506 298
+             C 506 272, 490 252, 472 230
+             C 454 204, 444 162, 426 144
+             C 408 156, 392 180, 382 198
+             C 366 170, 350 144, 332 134 Z"
+          fill="none" stroke="#24272A" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Eye -->
+    <path d="M 416 272 C 430 260, 450 264, 458 278 C 444 288, 426 286, 416 272 Z"
+          fill="#24272A" stroke="#24272A" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Anatomical Leg Lines -->
+    <path d="M 314 620 C 314 686, 306 766, 298 836" fill="none" stroke="#24272A" stroke-width="18" stroke-linecap="round"/>
+    <path d="M 386 582 C 382 660, 376 748, 376 836" fill="none" stroke="#24272A" stroke-width="18" stroke-linecap="round"/>
+    <path d="M 472 618 C 418 654, 416 762, 484 800 C 516 818, 552 814, 574 804" fill="none" stroke="#24272A" stroke-width="18" stroke-linecap="round"/>
+  </g>
+
+  <!-- ================= LAYER 2 (MIDDLE): TILTED CLIPBOARD LEANING AGAINST THE CAT ================= -->
+  <g transform="translate(658, 594) rotate(8) translate(-658, -594)">
+    <!-- Soft shadow cast by clipboard onto cat hip -->
+    <rect x="492" y="362" width="320" height="456" rx="44" fill="#1D1713" opacity="0.32"/>
+
+    <!-- Clipboard board -->
+    <rect x="504" y="348" width="320" height="456" rx="42" fill="url(#boardFill4)" stroke="#24272A" stroke-width="20" stroke-linejoin="round"/>
+    <!-- Paper sheet -->
+    <rect x="536" y="384" width="256" height="388" rx="22" fill="#FFFDF9" stroke="#24272A" stroke-width="15" stroke-linejoin="round"/>
+
+    <!-- Copied content lines on clipboard -->
+    <rect x="572" y="458" width="124" height="22" rx="11" fill="#EE964B"/>
+    <rect x="572" y="502" width="184" height="16" rx="8" fill="#D5CBB8"/>
+    <rect x="572" y="538" width="156" height="16" rx="8" fill="#D5CBB8"/>
+    <rect x="572" y="592" width="184" height="92" rx="14" fill="#F4EDE0"/>
+    <circle cx="606" cy="638" r="16" fill="#3B4043"/>
+    <rect x="636" y="622" width="100" height="14" rx="7" fill="#B5A995"/>
+    <rect x="636" y="646" width="72" height="14" rx="7" fill="#CFC5B4"/>
+
+    <!-- Top Clamp -->
+    <path d="M 594 390
+             L 594 352
+             C 594 334, 608 322, 626 322
+             L 638 322
+             C 642 294, 686 294, 690 322
+             L 702 322
+             C 720 322, 734 334, 734 352
+             L 734 390 Z"
+          fill="#6C7176" stroke="#24272A" stroke-width="18" stroke-linejoin="round"/>
+    <circle cx="664" cy="324" r="10" fill="#FFFDF9"/>
+  </g>
+
+  <!-- ================= LAYER 3 (FOREGROUND): CAT'S PAW & TAIL HUGGING THE CLIPBOARD ================= -->
+  <!-- Cat's cute cream paw resting over the left edge of the clipboard -->
+  <ellipse cx="508" cy="548" rx="38" ry="28" transform="rotate(-14 508 548)"
+           fill="#FAF6EE" stroke="#24272A" stroke-width="18"/>
+  <path d="M 526 538 C 536 542, 540 548, 536 556" fill="none" stroke="#24272A" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- Cat's S-Tail wrapping around the front bottom-right of the clipboard to cradle it -->
+  <mask id="tailMask4">
+    <path d="M 588 806
+             C 690 838, 816 802, 838 700
+             C 854 622, 792 562, 816 490
+             C 832 442, 878 430, 906 456"
+          fill="none" stroke="#FFFFFF" stroke-width="48" stroke-linecap="round"/>
+  </mask>
+  <path d="M 588 806
+           C 690 838, 816 802, 838 700
+           C 854 622, 792 562, 816 490
+           C 832 442, 878 430, 906 456"
+        fill="none" stroke="#24272A" stroke-width="84" stroke-linecap="round"/>
+  <g mask="url(#tailMask4)">
+    <rect x="550" y="390" width="400" height="470" fill="#FAF6EE"/>
+    <circle cx="632" cy="816" r="72" fill="#3B4043"/>
+    <ellipse cx="826" cy="706" rx="76" ry="86" fill="#EE964B"/>
+    <circle cx="898" cy="454" r="48" fill="#3B4043"/>
+  </g>
+</svg>
