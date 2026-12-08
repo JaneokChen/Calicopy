@@ -42,7 +42,11 @@ const contextMenu = Menu.buildFromTemplate([
 ]);
 
 export function initTray() {
-  const trayLogo = nativeImage.createFromPath(getAssetPath("tray.png"));
+  // macOS menu bar wants a monochrome template image; other platforms use the
+  // colored icon because template images render poorly on dark taskbars.
+  const trayLogo = nativeImage.createFromPath(
+    getAssetPath(IS_MAC ? "icons/trayTemplate.png" : "icons/favicon-32x32.png"),
+  );
 
   if (process.platform === "darwin") {
     trayLogo.setTemplateImage(true);

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx oxfmt *)",
+      "Bash(pnpm package *)"
+    ]
+  }
+}
