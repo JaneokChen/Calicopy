@@ -9,6 +9,7 @@ import { windowIpcInit } from "./ipc/window-ipc";
 import { clipboardIpcInit } from "./ipc/clipboard-ipc";
 import { settingIpcInit } from "./ipc/setting-ipc";
 import { systemIpcInit } from "./ipc/system-ipc";
+import { aiIpcInit } from "./ipc/ai-ipc";
 import { loadAppConfig } from "./utils/setting-handlers";
 import { registerMainWindow, startMonitor } from "./utils/clipboard-handlers";
 import { getAssetPath } from "./utils/asset-utils";
@@ -44,6 +45,7 @@ app.whenReady().then(() => {
   clipboardIpcInit();
   settingIpcInit();
   systemIpcInit();
+  aiIpcInit();
 
   const appConfig = loadAppConfig();
 

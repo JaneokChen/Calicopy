@@ -17,7 +17,8 @@ A lightweight, tray-first clipboard history manager for the desktop. easyPaste w
 - **Delete entries** — remove a single history item at any time.
 - **Tray-first workflow** — left-click the tray icon to open history; right-click for Settings, About, and Quit.
 - **System appearance** — the UI follows the operating system's light/dark theme.
-- **Local only** — clipboard history and settings never leave your machine.
+- **Local by default** — clipboard history and settings are stored on your machine. Only when you click an AI action (translate, polish, summarize) is that one entry's content sent to the model provider.
+- **AI actions** — hover an entry to translate, polish, or summarize it. The result opens in a preview, and nothing is copied until you click Copy.
 - **Cross-platform** — macOS, Windows, and Linux, with a frameless window and custom title bar on macOS.
 
 ## Tech stack

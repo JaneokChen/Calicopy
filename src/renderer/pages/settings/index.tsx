@@ -1,14 +1,21 @@
-import { GearIcon, InfoIcon } from "@phosphor-icons/react";
+import { GearIcon, InfoIcon, SparkleIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/renderer/components/ui/tabs";
 import About from "./about";
+import Ai from "./ai";
 import General from "./general";
 
-type SettingsTab = "general" | "about";
+type SettingsTab = "general" | "ai" | "about";
 
 function getInitialTab(): SettingsTab {
-  return window.location.hash.split("/")[1] === "about" ? "about" : "general";
+  const tab = window.location.hash.split("/")[1];
+
+  if (tab === "about" || tab === "ai") {
+    return tab;
+  }
+
+  return "general";
 }
 
 function Settings() {
@@ -16,7 +23,7 @@ function Settings() {
   const [tab, setTab] = useState<SettingsTab>(getInitialTab);
 
   function handleTabChange(value: string) {
-    const nextTab: SettingsTab = value === "about" ? "about" : "general";
+    const nextTab: SettingsTab = value === "about" || value === "ai" ? value : "general";
 
     setTab(nextTab);
     changeWindowTitle(nextTab);
@@ -35,6 +42,10 @@ function Settings() {
             <GearIcon data-icon="inline-start" />
             General
           </TabsTrigger>
+          <TabsTrigger value="ai">
+            <SparkleIcon data-icon="inline-start" />
+            AI
+          </TabsTrigger>
           <TabsTrigger value="about">
             <InfoIcon data-icon="inline-start" />
             About
@@ -45,6 +56,9 @@ function Settings() {
       <main className="min-h-0 flex-1 overflow-y-auto p-6">
         <TabsContent value="general">
           <General />
+        </TabsContent>
+        <TabsContent value="ai">
+          <Ai />
         </TabsContent>
         <TabsContent value="about">
           <About />

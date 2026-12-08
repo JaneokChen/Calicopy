@@ -13,18 +13,32 @@ import {
 import { ItemGroup } from "@/renderer/components/ui/item";
 import { ScrollArea } from "@/renderer/components/ui/scroll-area";
 import { toast } from "@/renderer/components/ui/toast";
+import { AiAction, type AiEvent, type AiTargetLang, type AiTaskKind } from "@/types/ai";
 import { ClipboardAction } from "@/types/clipboard";
 import type { ClipboardHistory } from "@/types/clipboard";
+import AiResultDialog, { type AiTask } from "./ai-result-dialog";
 import CopiedItem from "./copied-item";
 
 function Home() {
   const [clipboardHistoryList, setClipboardHistoryList] = useState<ClipboardHistory[]>([]);
+  const [aiAvailable, setAiAvailable] = useState(false);
+  const [aiTask, setAiTask] = useState<AiTask | null>(null);
 
-  const { clipboardAction, onUpdateClipboard } = window.electronAPI;
+  const { clipboardAction, onUpdateClipboard, aiAction, onAiEvent } = window.electronAPI;
+
+  const aiBusy = aiTask?.status === "running";
 
   useEffect(() => {
     loadClipboardHistory();
-    return onUpdateClipboard(loadClipboardHistory);
+    loadAiStatus();
+
+    const offClipboard = onUpdateClipboard(loadClipboardHistory);
+    const offAi = onAiEvent(handleAiEvent);
+
+    return () => {
+      offClipboard();
+      offAi();
+    };
   }, []);
 
   async function loadClipboardHistory() {
@@ -32,6 +46,93 @@ function Home() {
 
     if (Array.isArray(histories)) {
       setClipboardHistoryList(histories);
+    }
+  }
+
+  async function loadAiStatus() {
+    const status = await aiAction(AiAction.STATUS);
+
+    if (status && "available" in status) {
+      setAiAvailable(status.available);
+    }
+  }
+
+  // The listener is registered before RUN is sent, so no event can be missed.
+  // Events for tasks that are no longer current are ignored.
+  function handleAiEvent(event: AiEvent) {
+    setAiTask((prev) => {
+      if (!prev || prev.runId !== event.runId || prev.status !== "running") {
+        return prev;
+      }
+
+      if (event.type === "delta") {
+        return { ...prev, output: prev.output + event.text };
+      }
+
+      if (event.type === "done") {
+        return { ...prev, status: "done", truncated: event.truncated };
+      }
+
+      return { ...prev, status: "error", error: event.error };
+    });
+  }
+
+  async function startAi(entry: ClipboardHistory, kind: AiTaskKind, targetLang?: AiTargetLang) {
+    if (aiBusy) {
+      return;
+    }
+
+    const runId = crypto.randomUUID();
+
+    setAiTask({
+      runId,
+      kind,
+      targetLang,
+      status: "running",
+      output: "",
+      truncated: false,
+    });
+
+    const response = await aiAction(AiAction.RUN, {
+      runId,
+      kind,
+      text: entry.content,
+      targetLang,
+    });
+
+    if (response && "ok" in response && !response.ok) {
+      const error = response.error;
+
+      setAiTask((prev) =>
+        prev?.runId === runId ? { ...prev, status: "error", error } : prev,
+      );
+    }
+  }
+
+  function stopAi() {
+    if (!aiTask || aiTask.status !== "running") {
+      return;
+    }
+
+    aiAction(AiAction.CANCEL, aiTask.runId);
+    setAiTask({ ...aiTask, status: "stopped" });
+  }
+
+  function closeAi() {
+    if (aiTask?.status === "running") {
+      aiAction(AiAction.CANCEL, aiTask.runId);
+    }
+
+    setAiTask(null);
+  }
+
+  async function copyAiOutput(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.add({ type: "success", title: "Copied to clipboard" });
+      setAiTask(null);
+    } catch {
+      toast.add({ type: "error", title: "Unable to copy" });
     }
   }
 
@@ -85,6 +186,9 @@ function Home() {
                 <CopiedItem
                   key={clipboardHistory.id}
                   clipboardHistory={clipboardHistory}
+                  aiAvailable={aiAvailable}
+                  aiBusy={aiBusy}
+                  onAi={(kind, targetLang) => startAi(clipboardHistory, kind, targetLang)}
                   onDelete={onDelete}
                   onPaste={onPaste}
                 />
@@ -93,6 +197,13 @@ function Home() {
           </ScrollArea>
         )}
       </main>
+
+      <AiResultDialog
+        task={aiTask}
+        onStop={stopAi}
+        onCopy={copyAiOutput}
+        onClose={closeAi}
+      />
     </Layout>
   );
 }

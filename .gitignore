@@ -1,3 +1,6 @@
 node_modules
 out
 .vite
+# Local secrets (AI feature keys)
+.env
+.env.*

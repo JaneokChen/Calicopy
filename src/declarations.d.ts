@@ -1,5 +1,11 @@
 /// <reference types="@electron-forge/plugin-vite/forge-vite-env" />
 
+import type {
+  AiAction,
+  AiEvent,
+  AiRunResponse,
+  AiStatus,
+} from "./types/ai";
 import { ClipboardAction, ClipboardHistory } from "./types/clipboard";
 import { SettingAction, SettingKey, SettingValue } from "./types/setting";
 import { SystemAction } from "./types/system";
@@ -19,6 +25,11 @@ export interface IElectronAPI {
     settingValue?: SettingValue,
   ) => Promise<void | SettingValue>;
   systemAction: (action: SystemAction) => Promise<void | NodeJS.Platform>;
+  aiAction: (
+    action: AiAction,
+    payload?: unknown,
+  ) => Promise<AiStatus | AiRunResponse | void>;
+  onAiEvent: (callback: (event: AiEvent) => void) => () => void;
 }
 
 declare global {
