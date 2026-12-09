@@ -20,6 +20,19 @@ A lightweight, tray-first clipboard history manager for the desktop. Calicopy wa
 
 > Only text is recorded. Images and files are not captured.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="assets/screenshots/home.png" width="400" alt="Clipboard history list" /><br /><sub>Clipboard history</sub></td>
+    <td align="center"><img src="assets/screenshots/hover-actions.png" width="400" alt="Hover actions on an entry" /><br /><sub>Hover actions: Translate, Polish, Summarize, Paste, Delete</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/screenshots/ai-translate-result.png" width="400" alt="AI translation result dialog" /><br /><sub>AI translation result, copied only when you click Copy</sub></td>
+    <td align="center"><img src="assets/screenshots/settings-ai.png" width="400" alt="Settings AI page" /><br /><sub>Settings → AI status</sub></td>
+  </tr>
+</table>
+
 ## Requirements
 
 - **Node.js** 22.12 or later

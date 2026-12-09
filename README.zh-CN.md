@@ -20,6 +20,19 @@
 
 > 只记录文本，不记录图片和文件。
 
+## 截图
+
+<table>
+  <tr>
+    <td align="center"><img src="assets/screenshots/home.png" width="400" alt="剪贴板历史列表" /><br /><sub>剪贴板历史</sub></td>
+    <td align="center"><img src="assets/screenshots/hover-actions.png" width="400" alt="条目的悬停操作" /><br /><sub>悬停操作：翻译、润色、总结、粘贴、删除</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/screenshots/ai-translate-result.png" width="400" alt="AI 翻译结果弹窗" /><br /><sub>AI 翻译结果，点击“复制”后才会写入剪贴板</sub></td>
+    <td align="center"><img src="assets/screenshots/settings-ai.png" width="400" alt="设置中的 AI 页面" /><br /><sub>设置 → AI 状态</sub></td>
+  </tr>
+</table>
+
 ## 环境要求
 
 - **Node.js** 22.12 或更高版本
