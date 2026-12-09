@@ -4,7 +4,7 @@ English | [简体中文](README.zh-CN.md)
 
 A lightweight, tray-first clipboard history manager for the desktop. Calicopy watches your clipboard, keeps every text entry on your machine, and lets you paste any earlier entry back into the app you were using with one click. Optional AI actions can translate, polish, or summarize an entry.
 
-<img src="assets/app.png" width="88" alt="Calicopy icon" align="right" />
+<img src="assets/icons/icon.png" width="88" alt="Calicopy icon" align="right" />
 
 ## Features
 

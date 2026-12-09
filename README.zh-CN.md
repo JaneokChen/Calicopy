@@ -4,7 +4,7 @@
 
 一款轻量、以托盘为中心的桌面剪贴板历史管理工具。Calicopy 会监听剪贴板、把每一条文本记录保存在本机，并支持一键把任意历史条目粘贴回你正在使用的应用。可选的 AI 操作还能翻译、润色或总结某条记录。
 
-<img src="assets/app.png" width="88" alt="Calicopy 图标" align="right" />
+<img src="assets/icons/icon.png" width="88" alt="Calicopy 图标" align="right" />
 
 ## 功能特性
 
