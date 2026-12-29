@@ -14,6 +14,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/renderer/components/u
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/renderer/components/ui/tooltip";
 import type { AiTargetLang, AiTaskKind } from "@/types/ai";
 import { AI_TARGET_LANGS } from "@/types/ai";
+import { formatTime } from "@/renderer/lib/format";
 import type { ClipboardHistory } from "@/types/clipboard";
 
 const TARGET_LANG_LABELS: Record<AiTargetLang, string> = {
@@ -23,25 +24,6 @@ const TARGET_LANG_LABELS: Record<AiTargetLang, string> = {
   ja: "Japanese",
   ko: "Korean",
 };
-
-function formatTime(value: string) {
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) {
-    return "";
-  }
-
-  const time = date.toLocaleTimeString([], {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-
-  if (date.toDateString() === new Date().toDateString()) {
-    return time;
-  }
-
-  return `${date.toLocaleDateString([], { month: "short", day: "numeric" })} · ${time}`;
-}
 
 function TranslateButton({
   disabled,
@@ -120,7 +102,6 @@ function CopiedItem({
     : aiBusy
       ? "Another AI task is running"
       : null;
-
 
   return (
     <Item variant="outline" className="group">

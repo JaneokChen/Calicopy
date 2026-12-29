@@ -1,21 +1,27 @@
-import {
-  BrowserWindow,
-  IpcMainInvokeEvent,
-  app,
-  clipboard,
-  systemPreferences,
-} from "electron";
+import { BrowserWindow, IpcMainInvokeEvent, app, clipboard, systemPreferences } from "electron";
 import { DatabaseSync } from "node:sqlite";
 
-import { ClipboardAction, ClipboardHistory } from "@/types/clipboard";
+import { ClipboardAction } from "@/types/clipboard";
 import { ClipboardWatcherJs, startWatch, getText } from "@crosscopy/clipboard";
 import { CLIPBOARD_UPDATE_CHANNEL } from "@/types/channels";
 import { IS_MAC } from "../consts";
+import { ClipboardRepository } from "../data/clipboard-repository";
+import { getMaxHistory } from "./setting-handlers";
 
 import robot from "robotjs";
 
+export interface Paster {
+  pressPasteShortcut(): void;
+}
+
+const defaultPaster: Paster = {
+  pressPasteShortcut() {
+    robot.keyTap("v", IS_MAC ? "command" : "control");
+  },
+};
+
 const userDataDir = app.getPath("userData");
-const database = new DatabaseSync(`${userDataDir}/clipboard_history.db`);
+const repository = new ClipboardRepository(new DatabaseSync(`${userDataDir}/clipboard_history.db`));
 
 let mainWindow: BrowserWindow | null = null;
 let watcher: ClipboardWatcherJs | null = null;
@@ -33,39 +39,13 @@ export function registerMainWindow(window: BrowserWindow) {
   });
 }
 
-database.exec(`
-  CREATE TABLE IF NOT EXISTS clipboard_history (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    content TEXT NOT NULL,
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-  )
-`);
-
-// TODO
-const insertClipboardHistory = database.prepare(
-  "INSERT INTO clipboard_history (content) VALUES (?)",
-);
-
-const queryClipboardHistory = database.prepare(
-  "SELECT * FROM clipboard_history ORDER BY id DESC",
-);
-
-const queryLatestClipboardHistory = database.prepare(
-  "SELECT content FROM clipboard_history ORDER BY id DESC LIMIT 1",
-);
-
-const queryClipboardHistoryById = database.prepare(
-  "SELECT content FROM clipboard_history WHERE id = ?",
-);
-
-const deleteClipboardHistory = database.prepare(
-  "DELETE FROM clipboard_history WHERE id = ?",
-);
-
 export function startMonitor() {
   if (watcher) {
     return watcher;
   }
+
+  // Applies a lowered maxHistory to rows already stored.
+  repository.prune(getMaxHistory());
 
   watcher = startWatch(async () => {
     try {
@@ -84,17 +64,11 @@ export function startMonitor() {
         }
       }
 
-      const latest = queryLatestClipboardHistory.get() as
-        | { content: string }
-        | undefined;
+      const { inserted } = repository.insert(text, getMaxHistory());
 
-      if (latest?.content === text) {
-        return;
+      if (inserted) {
+        mainWindow?.webContents.send(CLIPBOARD_UPDATE_CHANNEL);
       }
-
-      insertClipboardHistory.run(text);
-
-      mainWindow?.webContents.send(CLIPBOARD_UPDATE_CHANNEL);
     } catch (error) {
       console.error("clipboard watcher failed:", error);
     }
@@ -109,8 +83,7 @@ export function handleClipboardAction(
   historyId?: number,
 ) {
   if (action === ClipboardAction.GET_HISTORIES) {
-    const clipboardHistory = queryClipboardHistory.all() as ClipboardHistory[];
-    return clipboardHistory;
+    return repository.query({});
   }
 
   if (action === ClipboardAction.STOP_MONITOR) {
@@ -119,8 +92,7 @@ export function handleClipboardAction(
   }
 
   if (action === ClipboardAction.DELETE_HISTORY && historyId) {
-    const result = deleteClipboardHistory.run(historyId);
-    return result.changes > 0;
+    return repository.delete(historyId);
   }
 
   if (action === ClipboardAction.START_MONITOR) {
@@ -132,25 +104,21 @@ export function handleClipboardAction(
   }
 }
 
-async function pasteHistory(id: number) {
+async function pasteHistory(id: number, paster: Paster = defaultPaster) {
   if (IS_MAC && !systemPreferences.isTrustedAccessibilityClient(true)) {
     return false;
   }
 
-  const clipboardHistory = queryClipboardHistoryById.get(id) as
-    | {
-        content: string;
-      }
-    | undefined;
+  const content = repository.getContent(id);
 
-  if (!clipboardHistory) {
+  if (content === undefined) {
     return false;
   }
 
-  ignoredClipboardText = clipboardHistory.content;
+  ignoredClipboardText = content;
 
   try {
-    await clipboard.writeText(clipboardHistory.content);
+    await clipboard.writeText(content);
   } catch (error) {
     console.log(error);
     ignoredClipboardText = null;
@@ -163,7 +131,7 @@ async function pasteHistory(id: number) {
   }
 
   await new Promise((resolve) => setTimeout(resolve, 300));
-  robot.keyTap("v", IS_MAC ? "command" : "control");
+  paster.pressPasteShortcut();
 
   return true;
 }
